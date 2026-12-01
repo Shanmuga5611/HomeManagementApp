@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Container, Row, Col, Card, Form, Button, Alert, Spinner } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../api';
 
 const Register = ({ onLogin }) => {
   const [formData, setFormData] = useState({
@@ -38,12 +39,6 @@ const Register = ({ onLogin }) => {
       setLoading(false);
       return;
     }
-//Localhost API URL
-  //const API_BASE_URL = 'https://localhost:44357/api;
-
-  //Live API URL
-   //const API_BASE_URL = 'https://homemanageapp.runasp.net/api';
-    const API_BASE_URL = 'http://incomeandexpensesapp.tryasp.net/api';
     try {
 
       const response = await fetch(`${API_BASE_URL}/LoginRegister/register`, {

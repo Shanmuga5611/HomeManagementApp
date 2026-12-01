@@ -8,6 +8,7 @@ import Card from "react-bootstrap/Card";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { apiFetch, API_BASE_URL } from './api';
 // Remove the useNavigate import since we're using a different approach
 // import { useNavigate } from "react-router-dom";
 
@@ -27,12 +28,7 @@ const EmployeeCRUD = ({ onNavigateToTransactions }) => {
   });
   const [formErrors, setFormErrors] = useState({});
   const [loading, setLoading] = useState(false);
-//Localhost API URL
-  //const API_BASE_URL = 'https://localhost:44357/api/Accout';
-
-  //Live API URL
-   //const API_BASE_URL = 'https://homemanageapp.runasp.net/api/Accout';
-    const API_BASE_URL = 'http://incomeandexpensesapp.tryasp.net/api';
+  const ACCOUNT_API_URL = `${API_BASE_URL}/Accout`;
 
   useEffect(() => {
     getdata();
@@ -40,7 +36,7 @@ const EmployeeCRUD = ({ onNavigateToTransactions }) => {
 
   const getdata = () => {
     setLoading(true);
-    fetch(API_BASE_URL)
+    apiFetch(ACCOUNT_API_URL)
       .then((response) => {
         if (!response.ok) {
           throw new Error('Network response was not ok');
@@ -160,11 +156,11 @@ const EmployeeCRUD = ({ onNavigateToTransactions }) => {
     };
 
     const url = modalType === 'add' 
-      ? API_BASE_URL 
-      : `${API_BASE_URL}/${editId}`;
+      ? ACCOUNT_API_URL
+      : `${ACCOUNT_API_URL}/${editId}`;
 
     setLoading(true);
-    fetch(url, requestOptions)
+    apiFetch(url, requestOptions)
       .then((response) => {
         if (!response.ok) {
           return response.text().then(text => { 
@@ -202,7 +198,7 @@ const EmployeeCRUD = ({ onNavigateToTransactions }) => {
     }
 
     setLoading(true);
-    fetch(`${API_BASE_URL}/${id}`, {
+    apiFetch(`${ACCOUNT_API_URL}/${id}`, {
       method: 'DELETE',
     })
     .then((response) => {

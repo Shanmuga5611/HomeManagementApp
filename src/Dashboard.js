@@ -12,11 +12,9 @@ import {
   Tooltip,
   Legend
 } from 'recharts';
-import { apiFetch } from './api';
+import { apiFetch, API_BASE_URL } from './api';
 
-//const API_BASE_URL = 'https://homemanageapp.runasp.net/api/Transaction';
- const API_BASE_URL = 'http://incomeandexpensesapp.tryasp.net/api';
-//const API_BASE_URL = 'https://localhost:7215/api/Transaction';
+const TRANSACTION_API_URL = `${API_BASE_URL}/Transaction`;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -30,7 +28,7 @@ const Dashboard = () => {
   const [year, setYear] = useState(new Date().getFullYear().toString());
 
   useEffect(() => {
-    apiFetch(API_BASE_URL)
+    apiFetch(TRANSACTION_API_URL)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load data');
         return res.json();

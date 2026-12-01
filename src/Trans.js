@@ -12,7 +12,7 @@ import Dropdown from "react-bootstrap/Dropdown";
 import DropdownButton from "react-bootstrap/DropdownButton";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './MonthlyIncomeExpenseManager.css';
-import { apiFetch } from './api'; // NEW: sends the JWT token on every request
+import { apiFetch, API_BASE_URL } from './api';
 
 const MonthlyIncomeExpenseManager = () => {
   const [data, setData] = useState([]);
@@ -54,9 +54,7 @@ const MonthlyIncomeExpenseManager = () => {
   const [expandedRows, setExpandedRows] = useState({});
   const [, setIsMobile] = useState(window.innerWidth < 768);
 
-  //const API_BASE_URL = 'https://homemanageapp.runasp.net/api/Transaction';
-   const API_BASE_URL = 'http://incomeandexpensesapp.tryasp.net/api';
- // const API_BASE_URL = 'https://localhost:7215/api/Transaction';
+  const TRANSACTION_API_URL = `${API_BASE_URL}/Transaction`;
   const categories = ["food", "transport", "utilities", "entertainment", "shopping", "healthcare", "education", "other"];
 
   // Helper functions
@@ -126,7 +124,7 @@ const MonthlyIncomeExpenseManager = () => {
 
   const getdata = () => {
     setLoading(true);
-    apiFetch(API_BASE_URL)
+    apiFetch(TRANSACTION_API_URL)
       .then((response) => {
         if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
@@ -146,14 +144,14 @@ const MonthlyIncomeExpenseManager = () => {
     const today = new Date();
     const year = today.getFullYear();
     const month = today.getMonth() + 1;
-    apiFetch(`${API_BASE_URL}/monthly-summary/${year}/${month}`)
+    apiFetch(`${TRANSACTION_API_URL}/monthly-summary/${year}/${month}`)
       .then((response) => response.json())
       .then((summary) => setMonthlySummary(summary))
       .catch((error) => console.log('Error fetching monthly summary:', error));
   };
 
   const getCurrentBalance = () => {
-    apiFetch(`${API_BASE_URL}/current-balance`)
+    apiFetch(`${TRANSACTION_API_URL}/current-balance`)
       .then((response) => response.json())
       .then((balance) => setCurrentBalance(balance))
       .catch((error) => console.log('Error fetching current balance:', error));
@@ -206,7 +204,7 @@ const MonthlyIncomeExpenseManager = () => {
       body: JSON.stringify(apiData)
     };
 
-    const url = modalType === 'add' ? API_BASE_URL : `${API_BASE_URL}/${editId}`;
+    const url = modalType === 'add' ? TRANSACTION_API_URL : `${TRANSACTION_API_URL}/${editId}`;
 
     apiFetch(url, requestOptions)
       .then((response) => {
@@ -227,7 +225,7 @@ const MonthlyIncomeExpenseManager = () => {
 
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this transaction?")) {
-      apiFetch(`${API_BASE_URL}/${id}`, { method: 'DELETE' })
+      apiFetch(`${TRANSACTION_API_URL}/${id}`, { method: 'DELETE' })
         .then((response) => {
           if (!response.ok) throw new Error('Network response was not ok');
           getdata();
@@ -255,7 +253,7 @@ const MonthlyIncomeExpenseManager = () => {
       isMonthlyIncome: true
     };
 
-    apiFetch(API_BASE_URL, {
+    apiFetch(TRANSACTION_API_URL, {
       method: 'POST',
       body: JSON.stringify(apiData)
     })
