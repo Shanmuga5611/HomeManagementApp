@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Container, Row, Col, Card, Form, Button, Alert, Spinner } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../api';
+import appLogo from '../assets/logo.jpeg';
 
 const Login = ({ onLogin }) => {
   const [formData, setFormData] = useState({
@@ -51,28 +52,36 @@ const Login = ({ onLogin }) => {
   };
 
   return (
-    <Container fluid className="auth-container">
-      <Row className="justify-content-center align-items-center min-vh-100">
-        <Col md={6} lg={4}>
-          <Card className="auth-card shadow">
-            <Card.Body className="p-5">
-              <div className="text-center mb-4">
-                <h2 className="auth-title">
-                  <i className="bi bi-house-heart text-primary me-2"></i>
-                  Welcome Back
-                </h2>
-                <p className="text-muted">Sign in to your account</p>
+    <Container fluid className="auth-container login-scene">
+      <div className="login-orb login-orb-one" aria-hidden="true" />
+      <div className="login-orb login-orb-two" aria-hidden="true" />
+      <Row className="justify-content-center align-items-center min-vh-100 login-row">
+        <Col xs={11} sm={9} md={7} lg={5} xl={4}>
+          <Card className="auth-card login-card">
+            <Card.Body className="login-card-body">
+              <div className="login-brand">
+                <div className="login-logo-wrap">
+                  <img src={appLogo} alt="Home Account Management logo" className="login-logo" />
+                </div>
+                <div className="login-brand-name">Home <span>Account</span> Management</div>
+                <div className="login-brand-caption">A calmer way to manage your home</div>
+              </div>
+
+              <div className="text-center login-intro">
+                <span className="login-eyebrow">YOUR HOME, IN BALANCE</span>
+                <h1 className="auth-title">Welcome back</h1>
+                <p>Sign in to pick up where you left off.</p>
               </div>
 
               {error && (
-                <Alert variant="danger" className="text-center">
+                  <Alert variant="danger" className="text-center login-alert">
                   {error}
                 </Alert>
               )}
 
               <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3">
-                  <Form.Label>Username or Email</Form.Label>
+                  <Form.Label>Username or email</Form.Label>
                   <Form.Control
                     type="text"
                     name="username"
@@ -119,14 +128,15 @@ const Login = ({ onLogin }) => {
                 </Button>
               </Form>
 
-              <div className="text-center mt-4">
-                <p className="text-muted">
+              <div className="text-center login-signup">
+                <p>
                   Don't have an account?{' '}
                   <Link to="/register" className="auth-link">
                     Sign up here
                   </Link>
                 </p>
               </div>
+              <div className="login-secure-note"><i className="bi bi-shield-check" aria-hidden="true" /> Your account details stay private</div>
             </Card.Body>
           </Card>
         </Col>
