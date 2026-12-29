@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Table from "react-bootstrap/Table";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
@@ -9,6 +9,7 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { apiFetch, API_BASE_URL } from './api';
+const ACCOUNT_API_URL = `${API_BASE_URL}/Accout`;
 // Remove the useNavigate import since we're using a different approach
 // import { useNavigate } from "react-router-dom";
 
@@ -28,13 +29,7 @@ const EmployeeCRUD = ({ onNavigateToTransactions }) => {
   });
   const [formErrors, setFormErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const ACCOUNT_API_URL = `${API_BASE_URL}/Accout`;
-
-  useEffect(() => {
-    getdata();
-  }, []);
-
-  const getdata = () => {
+  const getdata = useCallback(() => {
     setLoading(true);
     apiFetch(ACCOUNT_API_URL)
       .then((response) => {
@@ -52,7 +47,11 @@ const EmployeeCRUD = ({ onNavigateToTransactions }) => {
         setLoading(false);
         alert('Failed to fetch data. Please try again.');
       });
-  };
+  }, []);
+
+  useEffect(() => {
+    getdata();
+  }, [getdata]);
 
   const handleShowModal = (type, id = null) => {
     setModalType(type);

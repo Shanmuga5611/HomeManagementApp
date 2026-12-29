@@ -1,5 +1,5 @@
 // MonthlyIncomeExpenseManager.js
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Table from "react-bootstrap/Table";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
@@ -13,6 +13,7 @@ import DropdownButton from "react-bootstrap/DropdownButton";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './MonthlyIncomeExpenseManager.css';
 import { apiFetch, API_BASE_URL } from './api';
+const TRANSACTION_API_URL = `${API_BASE_URL}/Transaction`;
 
 const MonthlyIncomeExpenseManager = () => {
   const [data, setData] = useState([]);
@@ -54,7 +55,6 @@ const MonthlyIncomeExpenseManager = () => {
   const [expandedRows, setExpandedRows] = useState({});
   const [, setIsMobile] = useState(window.innerWidth < 768);
 
-  const TRANSACTION_API_URL = `${API_BASE_URL}/Transaction`;
   const categories = ["food", "transport", "utilities", "entertainment", "shopping", "healthcare", "education", "other"];
 
   // Helper functions
@@ -104,25 +104,12 @@ const MonthlyIncomeExpenseManager = () => {
 
   // API Calls
   useEffect(() => {
-    getdata();
-    getMonthlySummary();
-    getCurrentBalance();
-
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  useEffect(() => {
     if (viewMode === 'current') {
       setSelectedMonth(getCurrentMonth());
     }
   }, [viewMode]);
 
-  const getdata = () => {
+  const getdata = useCallback(() => {
     setLoading(true);
     apiFetch(TRANSACTION_API_URL)
       .then((response) => {
@@ -138,9 +125,9 @@ const MonthlyIncomeExpenseManager = () => {
         console.log('Error fetching data:', error);
         setLoading(false);
       });
-  };
+  }, []);
 
-  const getMonthlySummary = () => {
+  const getMonthlySummary = useCallback(() => {
     const today = new Date();
     const year = today.getFullYear();
     const month = today.getMonth() + 1;
@@ -148,14 +135,27 @@ const MonthlyIncomeExpenseManager = () => {
       .then((response) => response.json())
       .then((summary) => setMonthlySummary(summary))
       .catch((error) => console.log('Error fetching monthly summary:', error));
-  };
+  }, []);
 
-  const getCurrentBalance = () => {
+  const getCurrentBalance = useCallback(() => {
     apiFetch(`${TRANSACTION_API_URL}/current-balance`)
       .then((response) => response.json())
       .then((balance) => setCurrentBalance(balance))
       .catch((error) => console.log('Error fetching current balance:', error));
-  };
+  }, []);
+
+  useEffect(() => {
+    getdata();
+    getMonthlySummary();
+    getCurrentBalance();
+
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [getCurrentBalance, getMonthlySummary, getdata]);
 
   // CRUD Operations
   const handleShowModal = (type, id = null) => {
