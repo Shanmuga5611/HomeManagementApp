@@ -144,7 +144,7 @@ function App() {
 
   if (!user) {
     return (
-      <Router basename={process.env.NODE_ENV === 'production' ? '/HomeManagementApp' : undefined}>
+      <Router basename={process.env.PUBLIC_URL || undefined}>
         <Routes>
           <Route path="/login" element={<Login onLogin={handleLogin} />} />
           <Route path="/register" element={<Register onLogin={handleLogin} />} />
@@ -155,7 +155,7 @@ function App() {
   }
 
   return (
-    <Router basename={process.env.NODE_ENV === 'production' ? '/HomeManagementApp' : undefined}>
+    <Router basename={process.env.PUBLIC_URL || undefined}>
       <div className="App">
         {isMobile && isSidebarOpen && (
           <div className="sidebar-overlay" onClick={closeSidebar}></div>
